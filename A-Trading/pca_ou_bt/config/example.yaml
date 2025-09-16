@@ -1,0 +1,41 @@
+﻿data:
+  # 아래 중 하나를 채워 사용:
+  # 1) zip_of_csvs: 폴더 또는 zip (Kaggle individual_stocks_5yr.zip 구조 호환)
+  # 2) excel_wide:   Date 열 + 종목 열들(종가)
+  zip_of_csvs: "./data/individual_stocks_5yr.zip"
+  excel_wide: null
+  date_col: "date"         # csv 기본 컬럼: date, close
+  price_col: "close"
+  tz: "Asia/Seoul"
+
+pca:
+  lookback: 252
+  var_target: 0.60         # 누적 설명분산 타겟 (n_components 지정 시 무시)
+  n_components: null
+  min_tickers: 100
+
+ou:
+  window: 252
+  b_max: 0.9672
+  center_cross_section: true
+
+pc_universe:
+  top_abs_loading_pct: 0.30  # |v| 상위 30%만 PC 유니버스로 사용
+
+signals:
+  entry: 1.25
+  exit_short: 0.75
+  exit_long: 0.50
+
+execution:
+  fill: "next_open"         # next_open | close
+  fee_bps: 5
+  slip_bps: 5
+  tax_bps: 0
+
+backtest:
+  start: "auto"             # 자동: lookback 경과 이후 첫 날
+  end: "auto"
+
+report:
+  outputs: ["html","xlsx"]
